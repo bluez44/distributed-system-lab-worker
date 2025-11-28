@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package monitoring;
+
+service MonitorService {
+    // Bidirectional streaming: Client gửi stream Metric, Server trả về stream Command
+    rpc StreamMetrics (stream MetricMessage) returns (stream CommandMessage);
+}
+
+message MetricMessage {
+    string timestamp = 1;
+    string hostname = 2;
+    string metric = 3;
+    float value = 4;
+}
+
+message CommandMessage {
+    string command_id = 1;
+    string action = 2;
+}
